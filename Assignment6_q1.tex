@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{inconsolata}
+\usepackage{hyperref}
+\usepackage{longtable}
+\title{CS 6550 -- Module 6 Assignment 6 (Indices)\\Question 1 Analysis}
+\author{PostgreSQL Reproduction (Big Database)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{Goal}
+Evaluate whether adding a \textbf{non-clustered index} on \texttt{instructor(name)} changes the execution plan or improves performance for:
+
+\begin{verbatim}
+SELECT instructor.name, count(*) as no_of_students
+FROM instructor
+INNER JOIN teaches ON instructor.ID = teaches.ID
+INNER JOIN course  ON teaches.course_id = course.course_id
+INNER JOIN takes   ON course.course_id = takes.course_id
+GROUP BY instructor.name
+ORDER BY no_of_students DESC;
+\end{verbatim}
+
+\section*{Environment and setup}
+\begin{itemize}
+  \item DBMS used: PostgreSQL 16 (installed and started locally).
+  \item Schema loaded from \texttt{DDL.sql}.
+  \item Big dataset loaded from \texttt{largeRelationsInsertFile.sql}.
+  \item Verified table sizes after load:
+\begin{itemize}
+    \item \texttt{instructor}: 50 rows
+    \item \texttt{teaches}: 100 rows
+    \item \texttt{course}: 200 rows
+    \item \texttt{takes}: 30,000 rows
+\end{itemize}
+\end{itemize}
+
+\section*{Plan before creating index}
+\subsection*{Action}
+\begin{verbatim}
+EXPLAIN (ANALYZE, BUFFERS, VERBOSE)
+SELECT instructor.name, count(*) as no_of_students
+FROM instructor
+INNER JOIN teaches ON instructor.ID = teaches.ID
+INNER JOIN course  ON teaches.course_id = course.course_id
+INNER JOIN takes   ON course.course_id = takes.course_id
+GROUP BY instructor.name
+ORDER BY no_of_students DESC;
+\end{verbatim}
+
+\subsection*{Observed highlights}
+\begin{itemize}
+  \item Plan shape: \texttt{Hash Join} + \texttt{HashAggregate} + final \texttt{Sort}.
+  \item Access paths: sequential scans on \texttt{takes}, \texttt{course}, \texttt{teaches}, and \texttt{instructor}.
+  \item Representative execution time in collected runs: around 27--36 ms.
+\end{itemize}
+
+\section*{Create non-clustered index}
+\begin{verbatim}
+CREATE INDEX idx_instructor_name_nonclustered ON instructor(name);
+ANALYZE instructor;
+\end{verbatim}
+
+\section*{Plan after creating index}
+\subsection*{Action}
+\begin{verbatim}
+EXPLAIN (ANALYZE, BUFFERS, VERBOSE)
+SELECT instructor.name, count(*) as no_of_students
+FROM instructor
+INNER JOIN teaches ON instructor.ID = teaches.ID
+INNER JOIN course  ON teaches.course_id = course.course_id
+INNER JOIN takes   ON course.course_id = takes.course_id
+GROUP BY instructor.name
+ORDER BY no_of_students DESC;
+\end{verbatim}
+
+\subsection*{Observed highlights}
+\begin{itemize}
+  \item Plan shape remained the same (hash joins + hash aggregate + sort).
+  \item \texttt{instructor} was still read via sequential scan; the new index was not chosen.
+  \item Representative execution time in collected runs: around 24--26 ms (small variation due to caching and run-to-run noise).
+\end{itemize}
+
+\section*{Comparison and explanation}
+\begin{enumerate}
+  \item \textbf{Did the execution plan change?} No structural change was observed.
+  \item \textbf{Why no meaningful change?}
+  \begin{itemize}
+    \item The join predicate uses \texttt{instructor.ID}, not \texttt{instructor.name}.
+    \item The \texttt{instructor} table is tiny (50 rows), so a seq scan is cheaper than index access.
+    \item The expensive part is joining into \texttt{takes} (30,000 rows), so indexing \texttt{name} does not target the dominant cost.
+  \end{itemize}
+  \item \textbf{Conclusion:} Creating a non-clustered index on \texttt{instructor(name)} does \emph{not} materially improve this query in the provided big dataset.
+\end{enumerate}
+
+\section*{Evidence files included in repo}
+\begin{itemize}
+  \item \texttt{analysis/q1\_psql\_output.txt} -- detailed first before/after run with \texttt{EXPLAIN ANALYZE}.
+  \item \texttt{analysis/q1\_benchmark\_output.txt} -- additional repeated before/after checks.
+\end{itemize}
+
+\section*{How to compile in Overleaf}
+Upload this file as \texttt{Assignment6\_q1.tex} and click \textbf{Recompile}. No external images are required.
+
+\end{document}
