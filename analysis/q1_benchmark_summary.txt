@@ -1,0 +1,2 @@
+without_index avg=27.971 min=26.181 max=29.660
+with_index avg=29.718 min=27.829 max=42.226

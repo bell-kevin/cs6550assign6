@@ -1,0 +1,6 @@
+step0 [['Adams', 'Brandt'], ['Califieri', 'Crick'], ['Einstein', 'El Said'], ['Gold', 'Katz'], ['Kim', 'Lamport'], ['Mozart', 'Singh'], ['Srinivasan', 'Wu']]
+step1_insert_dave [['Adams', 'Brandt'], ['Califieri', 'Crick', 'Dave'], ['Einstein', 'El Said'], ['Gold', 'Katz'], ['Kim', 'Lamport'], ['Mozart', 'Singh'], ['Srinivasan', 'Wu']]
+step2_insert_dona_split [['Adams', 'Brandt'], ['Califieri', 'Crick'], ['Dave', 'Dona'], ['Einstein', 'El Said'], ['Gold', 'Katz'], ['Kim', 'Lamport'], ['Mozart', 'Singh'], ['Srinivasan', 'Wu']]
+step3_delete_katz_merge [['Adams', 'Brandt'], ['Califieri', 'Crick'], ['Dave', 'Dona'], ['Einstein', 'El Said'], ['Gold', 'Kim', 'Lamport'], ['Mozart', 'Singh'], ['Srinivasan', 'Wu']]
+step4_delete_kim [['Adams', 'Brandt'], ['Califieri', 'Crick'], ['Dave', 'Dona'], ['Einstein', 'El Said'], ['Gold', 'Lamport'], ['Mozart', 'Singh'], ['Srinivasan', 'Wu']]
+validation=PASS
