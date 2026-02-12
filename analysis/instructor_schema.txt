@@ -1,0 +1,19 @@
+                                                Table "public.instructor"
+  Column   |         Type          | Collation | Nullable | Default | Storage  | Compression | Stats target | Description 
+-----------+-----------------------+-----------+----------+---------+----------+-------------+--------------+-------------
+ id        | character varying(5)  |           | not null |         | extended |             |              | 
+ name      | character varying(20) |           | not null |         | extended |             |              | 
+ dept_name | character varying(20) |           |          |         | extended |             |              | 
+ salary    | numeric(8,2)          |           |          |         | main     |             |              | 
+Indexes:
+    "instructor_pkey" PRIMARY KEY, btree (id)
+    "idx_instructor_name_nonclustered" btree (name)
+Check constraints:
+    "instructor_salary_check" CHECK (salary > 29000::numeric)
+Foreign-key constraints:
+    "instructor_dept_name_fkey" FOREIGN KEY (dept_name) REFERENCES department(dept_name) ON DELETE SET NULL
+Referenced by:
+    TABLE "advisor" CONSTRAINT "advisor_i_id_fkey" FOREIGN KEY (i_id) REFERENCES instructor(id) ON DELETE SET NULL
+    TABLE "teaches" CONSTRAINT "teaches_id_fkey" FOREIGN KEY (id) REFERENCES instructor(id) ON DELETE CASCADE
+Access method: heap
+
