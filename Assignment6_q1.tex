@@ -49,11 +49,11 @@ ORDER BY no_of_students DESC;
   \item \texttt{instructor} still scanned sequentially (index not selected by optimizer).
 \end{itemize}
 
-\section*{Benchmark (20 runs each)}
+\section*{Benchmark (15 runs each)}
 Repeated \texttt{EXPLAIN ANALYZE} measurements were collected both before and after index creation:
 \begin{itemize}
-  \item Without index: average \textbf{28.963 ms} (min 27.836, max 30.549).
-  \item With index: average \textbf{28.833 ms} (min 27.049, max 36.900).
+  \item Without index: average \textbf{29.654 ms} (min 27.759, max 34.241).
+  \item With index: average \textbf{29.601 ms} (min 27.892, max 32.178).
 \end{itemize}
 
 \section*{Comparison and explanation}
