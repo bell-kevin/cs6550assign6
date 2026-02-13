@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{inconsolata}
+\usepackage{lmodern}
 \usepackage{hyperref}
 \title{CS 6550 -- Module 6 Assignment 6 (Indices)\\Question 1 Analysis}
 \author{PostgreSQL Reproduction (Big Database)}
@@ -49,11 +49,11 @@ ORDER BY no_of_students DESC;
   \item \texttt{instructor} still scanned sequentially (index not selected by optimizer).
 \end{itemize}
 
-\section*{Benchmark (15 runs each)}
+\section*{Benchmark (20 runs each)}
 Repeated \texttt{EXPLAIN ANALYZE} measurements were collected both before and after index creation:
 \begin{itemize}
-  \item Without index: average \textbf{27.971 ms} (min 26.181, max 29.660).
-  \item With index: average \textbf{29.718 ms} (min 27.829, max 42.226).
+  \item Without index: average \textbf{28.963 ms} (min 27.836, max 30.549).
+  \item With index: average \textbf{28.833 ms} (min 27.049, max 36.900).
 \end{itemize}
 
 \section*{Comparison and explanation}
@@ -71,8 +71,8 @@ Repeated \texttt{EXPLAIN ANALYZE} measurements were collected both before and af
 \section*{Evidence files}
 \begin{itemize}
   \item \texttt{analysis/q1\_thorough\_output.txt}: row counts, before/after plans, and sample query output.
-  \item \texttt{analysis/q1\_benchmark\_without\_index.csv}: 15-run timing data without index.
-  \item \texttt{analysis/q1\_benchmark\_with\_index.csv}: 15-run timing data with index.
+  \item \texttt{analysis/q1\_benchmark\_without\_index.csv}: 20-run timing data without index.
+  \item \texttt{analysis/q1\_benchmark\_with\_index.csv}: 20-run timing data with index.
   \item \texttt{analysis/q1\_benchmark\_summary.txt}: computed averages/min/max.
 \end{itemize}
 

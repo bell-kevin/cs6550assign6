@@ -4,3 +4,4 @@ step2_insert_dona_split [['Adams', 'Brandt'], ['Califieri', 'Crick'], ['Dave', '
 step3_delete_katz_merge [['Adams', 'Brandt'], ['Califieri', 'Crick'], ['Dave', 'Dona'], ['Einstein', 'El Said'], ['Gold', 'Kim', 'Lamport'], ['Mozart', 'Singh'], ['Srinivasan', 'Wu']]
 step4_delete_kim [['Adams', 'Brandt'], ['Califieri', 'Crick'], ['Dave', 'Dona'], ['Einstein', 'El Said'], ['Gold', 'Lamport'], ['Mozart', 'Singh'], ['Srinivasan', 'Wu']]
 validation=PASS
+svg_parse=PASS
