@@ -3,9 +3,9 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{hyperref}
-\title{CS 6550 -- Module 6 Assignment 6 (Indices)\\Question 1 Analysis}
+\title{Kevin Bell -- CS 6550 -- Module 6 Assignment 6 (Indices)\\Question 1 Analysis}
 \author{PostgreSQL Reproduction (Big Database)}
-\date{\today}
+\date{Spring 2026}
 
 \begin{document}
 \maketitle
@@ -67,16 +67,5 @@ Repeated \texttt{EXPLAIN ANALYZE} measurements were collected both before and af
   \end{itemize}
   \item \textbf{Conclusion:} For this big dataset and this query, the non-clustered index on \texttt{instructor(name)} does \emph{not} improve performance in this test; average runtime was slightly worse with the added index.
 \end{enumerate}
-
-\section*{Evidence files}
-\begin{itemize}
-  \item \texttt{analysis/q1\_thorough\_output.txt}: row counts, before/after plans, and sample query output.
-  \item \texttt{analysis/q1\_benchmark\_without\_index.csv}: 15-run timing data without index.
-  \item \texttt{analysis/q1\_benchmark\_with\_index.csv}: 15-run timing data with index.
-  \item \texttt{analysis/q1\_benchmark\_summary.txt}: computed averages/min/max.
-\end{itemize}
-
-\section*{How to use in Overleaf}
-Upload this file as \texttt{Assignment6\_q1.tex} and click \textbf{Recompile}.
 
 \end{document}
