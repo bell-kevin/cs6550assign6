@@ -5,153 +5,153 @@ Timing is on.
  instructor_count |    50
 (1 row)
 
-Time: 5.282 ms
+Time: 3.853 ms
     metric     | count 
 ---------------+-------
  teaches_count |   100
 (1 row)
 
-Time: 0.879 ms
+Time: 0.653 ms
     metric    | count 
 --------------+-------
  course_count |   200
 (1 row)
 
-Time: 0.553 ms
+Time: 0.601 ms
    metric    | count 
 -------------+-------
  takes_count | 30000
 (1 row)
 
-Time: 8.685 ms
+Time: 9.331 ms
  grouped_instructor_rows 
 -------------------------
                       31
 (1 row)
 
-Time: 31.895 ms
+Time: 35.860 ms
 DROP INDEX
-Time: 1.302 ms
+Time: 1.216 ms
 ANALYZE
-Time: 250.583 ms
+Time: 342.153 ms
                                                                     QUERY PLAN                                                                    
 --------------------------------------------------------------------------------------------------------------------------------------------------
- Sort  (cost=1150.56..1150.68 rows=50 width=15) (actual time=24.451..24.459 rows=31 loops=1)
+ Sort  (cost=1150.56..1150.68 rows=50 width=15) (actual time=30.937..30.949 rows=31 loops=1)
    Output: instructor.name, (count(*))
    Sort Key: (count(*)) DESC
    Sort Method: quicksort  Memory: 26kB
    Buffers: shared hit=227
-   ->  HashAggregate  (cost=1148.65..1149.15 rows=50 width=15) (actual time=24.400..24.411 rows=31 loops=1)
+   ->  HashAggregate  (cost=1148.65..1149.15 rows=50 width=15) (actual time=30.849..30.863 rows=31 loops=1)
          Output: instructor.name, count(*)
          Group Key: instructor.name
          Batches: 1  Memory Usage: 24kB
          Buffers: shared hit=224
-         ->  Hash Join  (cost=12.16..950.08 rows=39714 width=7) (actual time=0.158..16.927 rows=39714 loops=1)
+         ->  Hash Join  (cost=12.16..950.08 rows=39714 width=7) (actual time=0.247..22.047 rows=39714 loops=1)
                Output: instructor.name
                Hash Cond: ((course.course_id)::text = (teaches.course_id)::text)
                Buffers: shared hit=224
-               ->  Hash Join  (cost=6.50..606.92 rows=30000 width=8) (actual time=0.054..9.393 rows=30000 loops=1)
+               ->  Hash Join  (cost=6.50..606.92 rows=30000 width=8) (actual time=0.090..12.197 rows=30000 loops=1)
                      Output: course.course_id, takes.course_id
                      Inner Unique: true
                      Hash Cond: ((takes.course_id)::text = (course.course_id)::text)
                      Buffers: shared hit=222
-                     ->  Seq Scan on public.takes  (cost=0.00..520.00 rows=30000 width=4) (actual time=0.004..2.628 rows=30000 loops=1)
+                     ->  Seq Scan on public.takes  (cost=0.00..520.00 rows=30000 width=4) (actual time=0.007..3.813 rows=30000 loops=1)
                            Output: takes.id, takes.course_id, takes.sec_id, takes.semester, takes.year, takes.grade
                            Buffers: shared hit=220
-                     ->  Hash  (cost=4.00..4.00 rows=200 width=4) (actual time=0.047..0.049 rows=200 loops=1)
+                     ->  Hash  (cost=4.00..4.00 rows=200 width=4) (actual time=0.077..0.080 rows=200 loops=1)
                            Output: course.course_id
                            Buckets: 1024  Batches: 1  Memory Usage: 16kB
                            Buffers: shared hit=2
-                           ->  Seq Scan on public.course  (cost=0.00..4.00 rows=200 width=4) (actual time=0.002..0.021 rows=200 loops=1)
+                           ->  Seq Scan on public.course  (cost=0.00..4.00 rows=200 width=4) (actual time=0.005..0.040 rows=200 loops=1)
                                  Output: course.course_id
                                  Buffers: shared hit=2
-               ->  Hash  (cost=4.41..4.41 rows=100 width=11) (actual time=0.079..0.081 rows=100 loops=1)
+               ->  Hash  (cost=4.41..4.41 rows=100 width=11) (actual time=0.112..0.115 rows=100 loops=1)
                      Output: instructor.name, teaches.course_id
                      Buckets: 1024  Batches: 1  Memory Usage: 13kB
                      Buffers: shared hit=2
-                     ->  Hash Join  (cost=2.12..4.41 rows=100 width=11) (actual time=0.033..0.064 rows=100 loops=1)
+                     ->  Hash Join  (cost=2.12..4.41 rows=100 width=11) (actual time=0.053..0.092 rows=100 loops=1)
                            Output: instructor.name, teaches.course_id
                            Inner Unique: true
                            Hash Cond: ((teaches.id)::text = (instructor.id)::text)
                            Buffers: shared hit=2
-                           ->  Seq Scan on public.teaches  (cost=0.00..2.00 rows=100 width=9) (actual time=0.005..0.012 rows=100 loops=1)
+                           ->  Seq Scan on public.teaches  (cost=0.00..2.00 rows=100 width=9) (actual time=0.011..0.018 rows=100 loops=1)
+                                 Output: teaches.id, teaches.course_id, teaches.sec_id, teaches.semester, teaches.year
+                                 Buffers: shared hit=1
+                           ->  Hash  (cost=1.50..1.50 rows=50 width=12) (actual time=0.034..0.034 rows=50 loops=1)
+                                 Output: instructor.name, instructor.id
+                                 Buckets: 1024  Batches: 1  Memory Usage: 11kB
+                                 Buffers: shared hit=1
+                                 ->  Seq Scan on public.instructor  (cost=0.00..1.50 rows=50 width=12) (actual time=0.007..0.015 rows=50 loops=1)
+                                       Output: instructor.name, instructor.id
+                                       Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=108
+ Planning Time: 1.296 ms
+ Execution Time: 31.046 ms
+(52 rows)
+
+Time: 34.237 ms
+CREATE INDEX
+Time: 8.207 ms
+ANALYZE
+Time: 1.639 ms
+                                                                    QUERY PLAN                                                                    
+--------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1150.56..1150.68 rows=50 width=15) (actual time=24.762..24.774 rows=31 loops=1)
+   Output: instructor.name, (count(*))
+   Sort Key: (count(*)) DESC
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=224
+   ->  HashAggregate  (cost=1148.65..1149.15 rows=50 width=15) (actual time=24.739..24.754 rows=31 loops=1)
+         Output: instructor.name, count(*)
+         Group Key: instructor.name
+         Batches: 1  Memory Usage: 24kB
+         Buffers: shared hit=224
+         ->  Hash Join  (cost=12.16..950.08 rows=39714 width=7) (actual time=0.227..17.543 rows=39714 loops=1)
+               Output: instructor.name
+               Hash Cond: ((course.course_id)::text = (teaches.course_id)::text)
+               Buffers: shared hit=224
+               ->  Hash Join  (cost=6.50..606.92 rows=30000 width=8) (actual time=0.101..9.957 rows=30000 loops=1)
+                     Output: course.course_id, takes.course_id
+                     Inner Unique: true
+                     Hash Cond: ((takes.course_id)::text = (course.course_id)::text)
+                     Buffers: shared hit=222
+                     ->  Seq Scan on public.takes  (cost=0.00..520.00 rows=30000 width=4) (actual time=0.008..2.981 rows=30000 loops=1)
+                           Output: takes.id, takes.course_id, takes.sec_id, takes.semester, takes.year, takes.grade
+                           Buffers: shared hit=220
+                     ->  Hash  (cost=4.00..4.00 rows=200 width=4) (actual time=0.066..0.067 rows=200 loops=1)
+                           Output: course.course_id
+                           Buckets: 1024  Batches: 1  Memory Usage: 16kB
+                           Buffers: shared hit=2
+                           ->  Seq Scan on public.course  (cost=0.00..4.00 rows=200 width=4) (actual time=0.007..0.031 rows=200 loops=1)
+                                 Output: course.course_id
+                                 Buffers: shared hit=2
+               ->  Hash  (cost=4.41..4.41 rows=100 width=11) (actual time=0.120..0.123 rows=100 loops=1)
+                     Output: instructor.name, teaches.course_id
+                     Buckets: 1024  Batches: 1  Memory Usage: 13kB
+                     Buffers: shared hit=2
+                     ->  Hash Join  (cost=2.12..4.41 rows=100 width=11) (actual time=0.055..0.097 rows=100 loops=1)
+                           Output: instructor.name, teaches.course_id
+                           Inner Unique: true
+                           Hash Cond: ((teaches.id)::text = (instructor.id)::text)
+                           Buffers: shared hit=2
+                           ->  Seq Scan on public.teaches  (cost=0.00..2.00 rows=100 width=9) (actual time=0.010..0.018 rows=100 loops=1)
                                  Output: teaches.id, teaches.course_id, teaches.sec_id, teaches.semester, teaches.year
                                  Buffers: shared hit=1
                            ->  Hash  (cost=1.50..1.50 rows=50 width=12) (actual time=0.022..0.023 rows=50 loops=1)
                                  Output: instructor.name, instructor.id
                                  Buckets: 1024  Batches: 1  Memory Usage: 11kB
                                  Buffers: shared hit=1
-                                 ->  Seq Scan on public.instructor  (cost=0.00..1.50 rows=50 width=12) (actual time=0.005..0.010 rows=50 loops=1)
-                                       Output: instructor.name, instructor.id
-                                       Buffers: shared hit=1
- Planning:
-   Buffers: shared hit=108
- Planning Time: 0.790 ms
- Execution Time: 24.520 ms
-(52 rows)
-
-Time: 26.529 ms
-CREATE INDEX
-Time: 4.304 ms
-ANALYZE
-Time: 1.352 ms
-                                                                    QUERY PLAN                                                                    
---------------------------------------------------------------------------------------------------------------------------------------------------
- Sort  (cost=1150.56..1150.68 rows=50 width=15) (actual time=24.440..24.447 rows=31 loops=1)
-   Output: instructor.name, (count(*))
-   Sort Key: (count(*)) DESC
-   Sort Method: quicksort  Memory: 26kB
-   Buffers: shared hit=224
-   ->  HashAggregate  (cost=1148.65..1149.15 rows=50 width=15) (actual time=24.420..24.431 rows=31 loops=1)
-         Output: instructor.name, count(*)
-         Group Key: instructor.name
-         Batches: 1  Memory Usage: 24kB
-         Buffers: shared hit=224
-         ->  Hash Join  (cost=12.16..950.08 rows=39714 width=7) (actual time=0.189..17.069 rows=39714 loops=1)
-               Output: instructor.name
-               Hash Cond: ((course.course_id)::text = (teaches.course_id)::text)
-               Buffers: shared hit=224
-               ->  Hash Join  (cost=6.50..606.92 rows=30000 width=8) (actual time=0.074..9.351 rows=30000 loops=1)
-                     Output: course.course_id, takes.course_id
-                     Inner Unique: true
-                     Hash Cond: ((takes.course_id)::text = (course.course_id)::text)
-                     Buffers: shared hit=222
-                     ->  Seq Scan on public.takes  (cost=0.00..520.00 rows=30000 width=4) (actual time=0.005..2.651 rows=30000 loops=1)
-                           Output: takes.id, takes.course_id, takes.sec_id, takes.semester, takes.year, takes.grade
-                           Buffers: shared hit=220
-                     ->  Hash  (cost=4.00..4.00 rows=200 width=4) (actual time=0.050..0.051 rows=200 loops=1)
-                           Output: course.course_id
-                           Buckets: 1024  Batches: 1  Memory Usage: 16kB
-                           Buffers: shared hit=2
-                           ->  Seq Scan on public.course  (cost=0.00..4.00 rows=200 width=4) (actual time=0.003..0.024 rows=200 loops=1)
-                                 Output: course.course_id
-                                 Buffers: shared hit=2
-               ->  Hash  (cost=4.41..4.41 rows=100 width=11) (actual time=0.111..0.113 rows=100 loops=1)
-                     Output: instructor.name, teaches.course_id
-                     Buckets: 1024  Batches: 1  Memory Usage: 13kB
-                     Buffers: shared hit=2
-                     ->  Hash Join  (cost=2.12..4.41 rows=100 width=11) (actual time=0.048..0.081 rows=100 loops=1)
-                           Output: instructor.name, teaches.course_id
-                           Inner Unique: true
-                           Hash Cond: ((teaches.id)::text = (instructor.id)::text)
-                           Buffers: shared hit=2
-                           ->  Seq Scan on public.teaches  (cost=0.00..2.00 rows=100 width=9) (actual time=0.005..0.012 rows=100 loops=1)
-                                 Output: teaches.id, teaches.course_id, teaches.sec_id, teaches.semester, teaches.year
-                                 Buffers: shared hit=1
-                           ->  Hash  (cost=1.50..1.50 rows=50 width=12) (actual time=0.022..0.022 rows=50 loops=1)
-                                 Output: instructor.name, instructor.id
-                                 Buckets: 1024  Batches: 1  Memory Usage: 11kB
-                                 Buffers: shared hit=1
-                                 ->  Seq Scan on public.instructor  (cost=0.00..1.50 rows=50 width=12) (actual time=0.005..0.010 rows=50 loops=1)
+                                 ->  Seq Scan on public.instructor  (cost=0.00..1.50 rows=50 width=12) (actual time=0.005..0.011 rows=50 loops=1)
                                        Output: instructor.name, instructor.id
                                        Buffers: shared hit=1
  Planning:
    Buffers: shared hit=28 read=1
- Planning Time: 0.766 ms
- Execution Time: 24.533 ms
+ Planning Time: 0.946 ms
+ Execution Time: 24.881 ms
 (52 rows)
 
-Time: 25.764 ms
+Time: 26.459 ms
     name    | no_of_students 
 ------------+----------------
  DAgostino  |           5391
@@ -166,4 +166,4 @@ Time: 25.764 ms
  Morris     |           1475
 (10 rows)
 
-Time: 17.310 ms
+Time: 18.726 ms

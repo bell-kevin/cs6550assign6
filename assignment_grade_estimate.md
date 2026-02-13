@@ -1,6 +1,6 @@
 # Assignment 6 Grade Estimate (No Official Rubric)
 
-## Estimated score: **94 / 100**
+## Estimated score: **93 / 100**
 
 Because there is no published grading rubric, this estimate is based on direct alignment with the assignment requirements and expected instructor emphasis (correctness, completeness, evidence, and clarity).
 
@@ -31,4 +31,4 @@ Because there is no published grading rubric, this estimate is based on direct a
 - Q2 is available as an `.svg` file (the assignment requested PNG/JPEG/PDF/docx; if strict file-type enforcement is applied in Canvas, convert SVG to PNG/PDF at submission time).
 
 ## Bottom line
-- Likely grade band: **A- to A** depending on whether the instructor enforces SQL Server and strict upload formats.
+- Likely grade band: **A-** (possibly low A) depending on whether the instructor enforces SQL Server and strict upload formats.
