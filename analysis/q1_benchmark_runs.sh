@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-DB=cs6550a6
+DB=${DB:-cs6550a6}
 Q="SELECT instructor.name, count(*) as no_of_students FROM instructor INNER JOIN teaches ON instructor.ID = teaches.ID INNER JOIN course ON teaches.course_id = course.course_id INNER JOIN takes ON course.course_id = takes.course_id GROUP BY instructor.name ORDER BY no_of_students DESC;"
 
 run_case(){

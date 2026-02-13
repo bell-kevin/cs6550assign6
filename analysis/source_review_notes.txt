@@ -1,101 +1,14 @@
 ch14.pdf pages=81
-PDF page 1: Database System Concepts, 7th Ed. ©Silberschatz, Korth and Sudarshan See www.db-book.com for conditions on re-use  Chapter 14: Indexing
-PDF page 2: ©Silberschatz, Korth and Sudarshan14.2Database System Concepts - 7th Edition Chapter 14:  Indexing  Basic Concepts  Ordered Indices   B+-
-PDF page 3: ©Silberschatz, Korth and Sudarshan14.3Database System Concepts - 7th Edition Basic Concepts  Indexing mechanisms used to speed up access to
-PDF page 4: ©Silberschatz, Korth and Sudarshan14.4Database System Concepts - 7th Edition Index Evaluation Metrics  Access types supported efficiently. 
-PDF page 5: ©Silberschatz, Korth and Sudarshan14.5Database System Concepts - 7th Edition Ordered Indices  In an ordered index, index entries are stored
-PDF page 6: ©Silberschatz, Korth and Sudarshan14.6Database System Concepts - 7th Edition Dense Index Files  Dense index — Index record appears for ever
-PDF page 7: ©Silberschatz, Korth and Sudarshan14.7Database System Concepts - 7th Edition Dense Index Files (Cont.)  Dense index on dept_name, with inst
-PDF page 8: ©Silberschatz, Korth and Sudarshan14.8Database System Concepts - 7th Edition Sparse Index Files  Sparse Index:  contains index records for 
-PDF page 9: ©Silberschatz, Korth and Sudarshan14.9Database System Concepts - 7th Edition Sparse Index Files (Cont.)  Compared to dense indices: • Less 
-PDF page 10: ©Silberschatz, Korth and Sudarshan14.10Database System Concepts - 7th Edition Secondary Indices Example  Index record points to a bucket th
-PDF page 11: ©Silberschatz, Korth and Sudarshan14.12Database System Concepts - 7th Edition Multilevel Index  If index does not fit in memory, access bec
-PDF page 12: ©Silberschatz, Korth and Sudarshan14.13Database System Concepts - 7th Edition Multilevel Index (Cont.)
-PDF page 13: ©Silberschatz, Korth and Sudarshan14.16Database System Concepts - 7th Edition Indices on Multiple Keys  Composite search key • e.g. index o
-PDF page 14: ©Silberschatz, Korth and Sudarshan14.18Database System Concepts - 7th Edition Example of B+-Tree
-PDF page 15: ©Silberschatz, Korth and Sudarshan14.19Database System Concepts - 7th Edition B + - Tree Index Files (Cont.)  All paths from root to leaf a
-PDF page 16: ©Silberschatz, Korth and Sudarshan14.20Database System Concepts - 7th Edition B + - Tree Node Structure  Typical node • Ki are the search-k
-PDF page 17: ©Silberschatz, Korth and Sudarshan14.21Database System Concepts - 7th Edition Leaf Nodes in B + - Trees  For i = 1, 2, . . ., n–1, pointer 
-PDF page 18: ©Silberschatz, Korth and Sudarshan14.22Database System Concepts - 7th Edition Non - Leaf Nodes in B + - Trees  Non leaf nodes form a multi-
-PDF page 19: ©Silberschatz, Korth and Sudarshan14.23Database System Concepts - 7th Edition Example of B + - tree  Leaf nodes must have between 3 and 5 v
-PDF page 20: ©Silberschatz, Korth and Sudarshan14.24Database System Concepts - 7th Edition Observations about B + - trees  Since the inter-node connecti
-PDF page 21: ©Silberschatz, Korth and Sudarshan14.25Database System Concepts - 7th Edition Queries on B + - Trees function find(v) 1. C=root 2. while (C 
-PDF page 22: ©Silberschatz, Korth and Sudarshan14.26Database System Concepts - 7th Edition Queries on B + - Trees (Cont.)  Range queries find all record
-PDF page 23: ©Silberschatz, Korth and Sudarshan14.27Database System Concepts - 7th Edition Queries on B + - Trees (Cont.)  If there are K search-key val
-PDF page 24: ©Silberschatz, Korth and Sudarshan14.28Database System Concepts - 7th Edition Non - Unique Keys  If a search key ai is not unique, create i
-PDF page 25: ©Silberschatz, Korth and Sudarshan14.29Database System Concepts - 7th Edition Updates on B + - Trees:  Insertion Assume record already added
-PDF page 26: ©Silberschatz, Korth and Sudarshan14.30Database System Concepts - 7th Edition Updates on B + - Trees:  Insertion (Cont.)  Splitting a leaf 
-PDF page 27: ©Silberschatz, Korth and Sudarshan14.31Database System Concepts - 7th Edition B + - Tree  Insertion B+-Tree before and after insertion of “A
-PDF page 28: ©Silberschatz, Korth and Sudarshan14.32Database System Concepts - 7th Edition B + - Tree  Insertion B+-Tree before and after insertion of “L
-PDF page 29: ©Silberschatz, Korth and Sudarshan14.33Database System Concepts - 7th Edition  Splitting a non-leaf node: when inserting (k,p) into an alre
-PDF page 30: ©Silberschatz, Korth and Sudarshan14.34Database System Concepts - 7th Edition Examples of B + - Tree Deletion  Deleting “Srinivasan” causes
-PDF page 31: ©Silberschatz, Korth and Sudarshan14.35Database System Concepts - 7th Edition Examples of B + - Tree Deletion (Cont.)  Leaf containing Sing
-PDF page 32: ©Silberschatz, Korth and Sudarshan14.36Database System Concepts - 7th Edition Example of B + - tree Deletion (Cont.)  Node with Gold and Ka
-PDF page 33: ©Silberschatz, Korth and Sudarshan14.37Database System Concepts - 7th Edition Updates on B + - Trees: Deletion Assume record already deleted
-PDF page 34: ©Silberschatz, Korth and Sudarshan14.38Database System Concepts - 7th Edition Updates on B + - Trees:  Deletion  Otherwise, if the node has
-PDF page 35: ©Silberschatz, Korth and Sudarshan14.39Database System Concepts - 7th Edition Complexity of Updates  Cost (in terms of number of I/O operat
-PDF page 36: ©Silberschatz, Korth and Sudarshan14.40Database System Concepts - 7th Edition Non - Unique Search Keys  Alternatives to scheme described ea
-PDF page 37: ©Silberschatz, Korth and Sudarshan14.41Database System Concepts - 7th Edition B + - Tree File Organization  B+-Tree File Organization: • le
-PDF page 38: ©Silberschatz, Korth and Sudarshan14.42Database System Concepts - 7th Edition B + - Tree File Organization (Cont.)  Good space utilization 
-PDF page 39: ©Silberschatz, Korth and Sudarshan14.43Database System Concepts - 7th Edition Other Issues in Indexing  Record relocation and secondary ind
-PDF page 40: ©Silberschatz, Korth and Sudarshan14.44Database System Concepts - 7th Edition Indexing Strings  Variable length strings as keys • Variable 
-PDF page 41: ©Silberschatz, Korth and Sudarshan14.45Database System Concepts - 7th Edition Bulk Loading and Bottom-Up Build  Inserting entries one-at-a-
-PDF page 42: ©Silberschatz, Korth and Sudarshan14.48Database System Concepts - 7th Edition B - Tree Index File Example B-tree (above) and B+-tree (below)
-PDF page 43: ©Silberschatz, Korth and Sudarshan14.49Database System Concepts - 7th Edition Indexing on Flash  Random I/O cost much lower on flash • 20 t
-PDF page 44: ©Silberschatz, Korth and Sudarshan14.50Database System Concepts - 7th Edition Indexing in Main Memory  Random access in memory  • Much chea
-PDF page 45: Database System Concepts, 7th Ed. ©Silberschatz, Korth and Sudarshan See www.db-book.com for conditions on re-use  Hashing
-PDF page 46: ©Silberschatz, Korth and Sudarshan14.52Database System Concepts - 7th Edition Static Hashing  A bucket is a unit of storage containing one 
-PDF page 47: ©Silberschatz, Korth and Sudarshan14.53Database System Concepts - 7th Edition Handling of Bucket Overflows  Bucket overflow can occur becau
-PDF page 48: ©Silberschatz, Korth and Sudarshan14.54Database System Concepts - 7th Edition Handling of Bucket Overflows (Cont.)  Overflow chaining – the
-PDF page 49: ©Silberschatz, Korth and Sudarshan14.56Database System Concepts - 7th Edition Example of Hash File Organization  Hash file organization of i
-PDF page 50: ©Silberschatz, Korth and Sudarshan14.57Database System Concepts - 7th Edition Deficiencies of Static Hashing  In static hashing, function h
-PDF page 51: ©Silberschatz, Korth and Sudarshan14.58Database System Concepts - 7th Edition Dynamic Hashing  Periodic rehashing • If number of entries in
-PDF page 52: ©Silberschatz, Korth and Sudarshan14.59Database System Concepts - 7th Edition Comparison of Ordered Indexing and Hashing  Cost of periodic 
-PDF page 53: ©Silberschatz, Korth and Sudarshan14.60Database System Concepts - 7th Edition Multiple - Key Access  Use multiple indices for certain types
-PDF page 54: ©Silberschatz, Korth and Sudarshan14.61Database System Concepts - 7th Edition Indices on Multiple Keys  Composite search keys are search ke
-PDF page 55: ©Silberschatz, Korth and Sudarshan14.62Database System Concepts - 7th Edition Indices on Multiple Attributes  With the where clause where d
-PDF page 56: ©Silberschatz, Korth and Sudarshan14.63Database System Concepts - 7th Edition Other Features  Covering indices • Add extra attributes to in
-PDF page 57: ©Silberschatz, Korth and Sudarshan14.64Database System Concepts - 7th Edition Creation of Indices  E.g. create index takes_pk on takes (ID,
-PDF page 58: ©Silberschatz, Korth and Sudarshan14.65Database System Concepts - 7th Edition Index Definition in SQL  Create an index create index <index-
-PDF page 59: ©Silberschatz, Korth and Sudarshan14.66Database System Concepts - 7th Edition Write Optimized Indices  Performance of   B+-trees can be po
-PDF page 60: ©Silberschatz, Korth and Sudarshan14.67Database System Concepts - 7th Edition Log Structured Merge (LSM) Tree  Consider only inserts/querie
-PDF page 61: ©Silberschatz, Korth and Sudarshan14.68Database System Concepts - 7th Edition LSM Tree (Cont.)  Benefits of LSM approach • Inserts are done
-PDF page 62: ©Silberschatz, Korth and Sudarshan14.69Database System Concepts - 7th Edition LSM Trees (Cont.)  Deletion handled by adding special “delete
-PDF page 63: ©Silberschatz, Korth and Sudarshan14.70Database System Concepts - 7th Edition Buffer Tree  Alternative to LSM tree  Key idea: each interna
-PDF page 64: ©Silberschatz, Korth and Sudarshan14.71Database System Concepts - 7th Edition Bitmap Indices  Bitmap indices are a special type of index de
-PDF page 65: ©Silberschatz, Korth and Sudarshan14.72Database System Concepts - 7th Edition Bitmap Indices (Cont.)  In its simplest form a bitmap index o
-PDF page 66: ©Silberschatz, Korth and Sudarshan14.73Database System Concepts - 7th Edition Bitmap Indices (Cont.)  Bitmap indices are useful for queries
-PDF page 67: ©Silberschatz, Korth and Sudarshan14.74Database System Concepts - 7th Edition Bitmap Indices (Cont.)  Bitmap indices generally very small c
-PDF page 68: ©Silberschatz, Korth and Sudarshan14.75Database System Concepts - 7th Edition Efficient Implementation of Bitmap Operations  Bitmaps are pa
-PDF page 69: ©Silberschatz, Korth and Sudarshan14.76Database System Concepts - 7th Edition SPATIAL AND TEMPORAL  INDICES
-PDF page 70: ©Silberschatz, Korth and Sudarshan14.77Database System Concepts - 7th Edition Spatial Data  Databases can store data types such as lines, p
-PDF page 71: ©Silberschatz, Korth and Sudarshan14.78Database System Concepts - 7th Edition Indexing of Spatial Data  k-d tree - early structure used for
-PDF page 72: ©Silberschatz, Korth and Sudarshan14.79Database System Concepts - 7th Edition Division of Space by Quadtrees Quadtrees  Each node of a quad
-PDF page 73: ©Silberschatz, Korth and Sudarshan14.80Database System Concepts - 7th Edition R - Trees  R-trees are a N-dimensional extension of B+-trees,
-PDF page 74: ©Silberschatz, Korth and Sudarshan14.81Database System Concepts - 7th Edition Example R - Tree  A set of rectangles (solid line) and the bo
-PDF page 75: ©Silberschatz, Korth and Sudarshan14.82Database System Concepts - 7th Edition Search in R - Trees  To find data items intersecting a given 
-PDF page 76: ©Silberschatz, Korth and Sudarshan14.83Database System Concepts - 7th Edition Indexing Temporal Data  Temporal data refers to data that has
-PDF page 77: ©Silberschatz, Korth and Sudarshan14.84Database System Concepts - 7th Edition Indexing Temporal Data (Cont.)  To create a temporal index on
-PDF page 78: ©Silberschatz, Korth and Sudarshan14.85Database System Concepts - 7th Edition End of Chapter  14
-PDF page 79: ©Silberschatz, Korth and Sudarshan14.86Database System Concepts - 7th Edition
-PDF page 80: ©Silberschatz, Korth and Sudarshan14.87Database System Concepts - 7th Edition
-PDF page 81: ©Silberschatz, Korth and Sudarshan14.90Database System Concepts - 7th Edition Example of Hash Index hash index on instructor, on attribute I
+PDF page 1: Chapter 14: Indexing Database System Concepts, 7th Ed. ©Silberschatz, Korth and Sudarshan See www.db-book.com for conditions on re-use
+PDF page 2: Chapter 14: Indexing        Basic Concepts Ordered Indices B+-Tree Index Files B-Tree Index Files Hashing Write-optimized indices Spatio-Temporal Indexing Database System Co
+PDF page 3: Basic Concepts  Indexing mechanisms used to speed up access to desired data. • E.g., author catalog in library  Search Key - attribute to set of attributes used to look up record
+PDF page 80: Database System Concepts - 7th Edition 14.87 ©Silberschatz, Korth and Sudarshan
+PDF page 81: Example of Hash Index hash index on instructor, on attribute ID Database System Concepts - 7th Edition 14.90 ©Silberschatz, Korth and Sudarshan
 indices.pptx slides=18
 Slide 1: Indices
-Slide 2: Learning Objectives | Understanding B+ tree Clustered and Non-Clustered indices Creating indexes Properties of index Reorganizing leaf index pages Rebuilding and index Guidelines f
+Slide 2: Learning Objectives		 Understanding B+ tree Clustered and Non-Clustered indices Creating indexes Properties of index Reorganizing leaf index pages Rebuilding and index Guidelines f
 Slide 3: 1 2 3 4 5 ….. 2001 2002 2003 ….. 9001 9002 9003 ….. 9997 9998 9999 10000
-Slide 4: Disadvantages | Search is log(N), is it bad? Consider that each entry represents a phone number Ddd-ddd-dddd is the format of phone number in USA not considering extensions 1010 to
-Slide 5: [no text]
-Slide 6: [no text]
-Slide 7: 10 <<< 10000 | n <<< N | Log(n) + height = k | k <<< log(N)
-Slide 8: Clustered Index | Determines the physical order of data in a table Single clustered index You cannot arrange rows of table in two different ways Clustered index using B+ tree to na
-Slide 9: Nonclustered index | Same index structure as clustered index – still used B+ tree Does not change the physical order of the rows in a table Leaf page contains index key and bookmar
-Slide 10: [no text]
-Slide 11: Creating an index | Primary key – creates clustered index (for class, this is the only way to create clustered index) Creating nonclustered index Creating UNIQUE Nonclustered index
-Slide 12: Index Properties | UNIQUE FILLFACTOR – integer number PAD_INDEX – on/off SORT_IN_TEMPDB – on/off ONLINE – on/off Index fragmentation information
-Slide 13: Rebuilding an index | Why to rebuild? Fragmentation due to DML operations Rebuild reorganizes data and index pages example
-Slide 14: General guidelines for using indices | Reasons for limiting index usage Each index uses certain amount of disk space, if we keep on creating index, disk space needed for index page
-Slide 15: Indices and Conditions in WHERE clause
-Slide 16: Indices and the Join Operator | Join normally consists of a primary key and a foreign key Clustered index is already available for primary key Just create non clustered index for f
-Slide 17: Covering index | For frequently executing queries, try to include all the columns in a query into index using covering index Select city,state from person.Address where postalcode 
-Slide 18: Reference | Optional Textbook Microsoft SQL Server 2019: A Beginner's Guide, Seventh Edition Author: Petkovic, Dusan ISBN 978-1260458879 Publisher: MCGRAW-HILL EDUCATION
+Slide 4: Disadvantages Search is log(N), is it bad? Consider that each entry represents a phone number Ddd-ddd-dddd  is the format of phone number in USA not considering extensions 10 10  t
+Slide 16: Indices and the Join Operator Join normally consists of a primary key and a foreign key Clustered index is already available for primary key Just create non clustered index for for
+Slide 17: Covering index For frequently executing queries, try to include all the columns in a query into index using covering index Select  city,state  from  person.Address  where  postalco
+Slide 18: Reference Optional Textbook Microsoft SQL Server 2019: A Beginner's Guide, Seventh Edition Author: Petkovic, Dusan ISBN 978-1260458879 Publisher: MCGRAW-HILL EDUCATION

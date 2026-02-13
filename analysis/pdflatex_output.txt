@@ -40,9 +40,10 @@ Document Class: article 2023/05/17 v1.4n Standard LaTeX document class
 (/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
 (/usr/share/texmf/tex/latex/lm/t1lmr.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def)
-No file Assignment6_q1.aux.
+(./Assignment6_q1.aux)
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
+(./Assignment6_q1.out) (./Assignment6_q1.out)
 (/usr/share/texmf/tex/latex/lm/ot1lmr.fd)
 (/usr/share/texmf/tex/latex/lm/omllmm.fd)
 (/usr/share/texmf/tex/latex/lm/omslmsy.fd)
@@ -57,18 +58,12 @@ c/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
 Overfull \hbox (8.57574pt too wide) in paragraph at lines 68--69
 []\T1/lmr/bx/n/10.95 Conclusion: \T1/lmr/m/n/10.95 For this big dataset and thi
 s query, the non-clustered in-dex on \T1/lmtt/m/n/10.95 instructor(name)
-[2] (./Assignment6_q1.aux)
-
-Package rerunfilecheck Warning: File `Assignment6_q1.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
- )
+[2] (./Assignment6_q1.aux) )
 (see the transcript file for additional information)</usr/share/texmf/fonts/typ
 e1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></us
 r/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/pub
 lic/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr17.pfb></usr/share/
 texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/
 lmtt10.pfb>
-Output written on Assignment6_q1.pdf (2 pages, 187099 bytes).
+Output written on Assignment6_q1.pdf (2 pages, 186362 bytes).
 Transcript written on Assignment6_q1.log.
