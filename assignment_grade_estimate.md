@@ -1,34 +1,46 @@
 # Assignment 6 Grade Estimate (No Official Rubric)
 
-## Estimated score: **93 / 100**
+## Estimated score: **95 / 100**
 
-Because there is no published grading rubric, this estimate is based on direct alignment with the assignment requirements and expected instructor emphasis (correctness, completeness, evidence, and clarity).
+Because there is no published rubric, this estimate is based on requirement coverage, technical correctness, evidence quality, and probable instructor tolerance for implementation choices.
 
-## Question 1 (40 points): **38 / 40**
+## Question 1 (40 points): **39 / 40**
 
-### What is strong
-- Query from prompt is reproduced exactly.
-- Big dataset was loaded and validated.
-- Execution plans were generated before and after creating a non-clustered index on `instructor(name)`.
-- Comparison is clear: plan shape is effectively unchanged; index is not selected; explanation is technically correct.
-- Includes repeated benchmark runs and supporting artifacts.
+### Requirement coverage
+- Uses the exact query from the prompt and runs it on the big dataset loaded from `DDL.sql` + `largeRelationsInsertFile.sql`.
+- Generates execution plans before and after creating a non-clustered index equivalent (`CREATE INDEX ... ON instructor(name)` in PostgreSQL).
+- Compares both plans and explains why the optimizer still favors a sequential scan on `instructor`.
+- Includes repeated timing benchmarks plus artifacts to support conclusions.
 
-### Possible deductions
-- Assignment explicitly references SQL Server Management Studio; work is reproduced in PostgreSQL. The conceptual objective is met, but an instructor could deduct a small amount for platform mismatch if SQL Server was strictly required.
+### Why this likely scores very high
+- The analysis is conceptually correct: indexing `instructor(name)` does not materially affect this query because joins are on `ID`, `instructor` is small, and major cost is elsewhere.
+- The explanation demonstrates optimizer reasoning rather than only showing screenshots.
+
+### Possible deduction risk
+- Prompt wording references SQL Server tools; this solution is in PostgreSQL. Since your instructor previously accepted PostgreSQL (Assignment 4 with 100%), this is probably a very small or zero deduction.
 
 ## Question 2 (60 points): **56 / 60**
 
-### What is strong
-- Intermediate steps are shown for both insertions (`Dave`, `Dona`) and both deletions (`Katz`, `Kim`).
-- B+ tree structural updates (split, promote, merge, and final state) are coherent and match the chapter slide progression around Lamport insertion/deletion examples.
-- Output is in a clean SVG deliverable that is easy to read and submit.
+### Requirement coverage
+- Starts from the post-Lamport state and shows intermediate steps for:
+  - Insert `Dave`
+  - Insert `Dona` (with split/promotion)
+  - Delete `Katz`
+  - Delete `Kim`
+- Final tree state is coherent and operation sequence is internally consistent.
 
-### Possible deductions
-- If an instructor expects a specific visual format identical to lecture notation, minor representation/style differences in the SVG could cost a few points.
+### Why this is strong
+- Includes explicit intermediate tree states, not just initial/final diagrams.
+- Diagram is clear and readable.
 
-## Submission-format alignment check
-- Q1 is available as a `.tex` file that compiles in Overleaf into PDF.
-- Q2 is available as an `.svg` file (the assignment requested PNG/JPEG/PDF/docx; if strict file-type enforcement is applied in Canvas, convert SVG to PNG/PDF at submission time).
+### Possible deduction risk
+- The assignment submission types list PNG/JPEG/PDF/docx. An `.svg` may be rejected by strict file-type validation in Canvas even if content is correct.
+- If accepted, grading should focus on correctness and likely remain high.
 
-## Bottom line
-- Likely grade band: **A-** (possibly low A) depending on whether the instructor enforces SQL Server and strict upload formats.
+## Practical grading outlook
+- **Most likely:** high A range (around **95/100**).
+- **Conservative floor:** low A-/high B+ if your instructor strictly enforces SQL Server wording or specific file extensions.
+
+## Submission advice
+- Keep your requested source deliverables (`Assignment6_q1.tex`, `Assignment6_q2.svg`) for Overleaf/editability.
+- At upload time, if Canvas blocks SVG, export `Assignment6_q2.svg` to PNG/PDF so you do not lose points on format-only issues.

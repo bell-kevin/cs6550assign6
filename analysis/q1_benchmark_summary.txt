@@ -1,2 +1,2 @@
-without_index avg=28.963 min=27.836 max=30.549
-with_index avg=28.833 min=27.049 max=36.900
+without_index runs=15 avg=29.654 min=27.759 max=34.241
+with_index runs=15 avg=29.601 min=27.892 max=32.178
